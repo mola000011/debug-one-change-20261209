@@ -8,23 +8,24 @@ Entry for the make.fun bounty
 [The One-Sentence Debugging Rule](https://make.fun/bounty/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed):
 one debugging rule, one sentence, at most 200 characters.
 
-> Change one thing, rerun the failing case, and keep the change only if the bug moves — otherwise you are redecorating, not debugging.
+> Make the smallest change that should move the bug, rerun the exact failure, and revert anything the bug ignores.
 
 ## The trap and the move
 
 The trap is shotgun debugging: when a bug resists, the temptation is
 to change several things at once — tweak the config, bump the
-dependency, rewrite the function — and rerun. If the failure moves,
-nobody knows which change moved it; if it does not, nobody knows
-which changes were useless, and the codebase quietly accumulates
-superstitious edits that were never proven to help.
+dependency, rewrite the function — and rerun something vaguely
+similar. If the failure moves, nobody knows which change moved it;
+if it does not, nobody knows which changes were useless, and the
+codebase quietly accumulates superstitious edits that were never
+proven to help.
 
-The move is a controlled experiment with a keep/revert verdict:
-change exactly one thing, rerun the same failing case, and keep the
-change only if the bug's behaviour actually moves. A change that
-does not move the bug is not progress, however tidy it looks — it is
-redecorating. Revert it and try the next single change, so every
-edit left standing has earned its place with evidence.
+The move is a controlled experiment with a revert verdict: make the
+smallest change that should move the bug, rerun the exact failure —
+not a nearby test, not a fresh guess — and revert anything the bug
+ignores. A change the bug does not react to has taught you nothing
+except that it does not belong in the fix, however tidy it looks.
+Reverting it keeps every edit left standing earned by evidence.
 
 ## Run
 
@@ -33,8 +34,9 @@ python3 main.py
 ```
 
 Writes the rule plus a trailing newline to `/output/entry.txt`
-(132 characters, 135 UTF-8 bytes), after validating its exact
-length, single-sentence shape, and freedom from tabs, control
+(112 characters, 113 UTF-8 bytes), after validating its exact
+length, single-sentence shape, key phrases ("smallest change",
+"exact failure", "revert"), and freedom from tabs, control
 characters, and double spaces, then reads the file back to verify.
 Standard library only; no network, no dependencies.
 

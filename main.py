@@ -11,11 +11,10 @@ import sys
 import unicodedata
 
 LINE = (
-    "Change one thing, rerun the failing case, and keep the change "
-    "only if the bug moves \u2014 otherwise you are redecorating, "
-    "not debugging."
+    "Make the smallest change that should move the bug, rerun the "
+    "exact failure, and revert anything the bug ignores."
 )
-EXPECTED_CHARS = 132
+EXPECTED_CHARS = 112
 MAX_CHARS = 200
 OUTPUT_PATH = "/output/entry.txt"
 
@@ -37,6 +36,9 @@ def validate(line):
         raise ValueError("line is not exactly one sentence ending in '.'")
     if any(mark in line for mark in ("!", "?", "\n", "\r")):
         raise ValueError("line contains extra sentence punctuation")
+    for phrase in ("smallest change", "exact failure", "revert"):
+        if phrase not in line:
+            raise ValueError(f"line is missing key phrase: {phrase!r}")
 
 
 def main():
